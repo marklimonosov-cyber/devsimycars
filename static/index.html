@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090c10"><title>Plate Empire</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090c10;--panel:#111820;--line:#26323c;--muted:#91a0ad;--gold:#e4b85c;--white:#f4f6f7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:Manrope,Arial,sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 0%,#26323c66,transparent 55%),linear-gradient(120deg,transparent 40%,#d4a84b08 100%)}
+.shell{width:min(100%,560px);margin:auto;min-height:100vh;padding:24px 18px 34px;position:relative;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:center;color:#8e9ba5;font-size:10px;letter-spacing:2px;text-transform:uppercase}
+.live{display:flex;align-items:center;gap:7px}.dot{width:7px;height:7px;border-radius:50%;background:#76d5a2;box-shadow:0 0 12px #76d5a2}
+.hero{text-align:center;padding:35px 0 20px}
+.mark{font:600 clamp(38px,10vw,58px)/.95 Oswald,sans-serif;letter-spacing:2px;text-transform:uppercase;text-shadow:0 8px 32px #000}
+.mark span{color:var(--gold)}.sub{font-size:10px;letter-spacing:5px;color:#aab4bc;margin-top:12px;text-transform:uppercase}
+.plate-wrap{margin:26px auto 16px;width:min(100%,340px);transform:perspective(700px) rotateX(5deg);filter:drop-shadow(0 18px 28px #000b)}
+.plate{border:5px solid #d5d9d8;border-radius:12px;background:linear-gradient(180deg,#f8f9f7,#b9c0c2);color:#101820;padding:10px 12px 12px;box-shadow:inset 0 0 0 2px #59636a, inset 0 0 15px #fff}
+.plate-main{font:700 clamp(38px,11vw,56px)/1 Oswald,sans-serif;letter-spacing:3px;white-space:nowrap}.plate-sub{font:700 8px Manrope,sans-serif;letter-spacing:4px;margin-top:4px}
+.intro{color:#aab4bc;font-size:13px;line-height:1.65;max-width:390px;margin:0 auto}
+.load{margin:23px auto 0;width:min(100%,350px);text-align:left}.loadrow{display:flex;justify-content:space-between;font-size:10px;color:#aab4bc;letter-spacing:1px;margin-bottom:8px}.percent{color:var(--gold);font-weight:800}
+.track{height:5px;background:#27313a;border-radius:10px;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,#9b7436,#f3d58c);box-shadow:0 0 15px #e4b85c88;transition:width .18s}
+.loading-note{text-align:center;color:#778590;font-size:10px;margin-top:9px;min-height:16px}
+.section-label{display:flex;align-items:center;gap:10px;margin:27px 0 12px;font-size:10px;letter-spacing:2px;color:#9aa7b0;font-weight:800}.section-label:after{content:"";height:1px;background:var(--line);flex:1}
+.banner{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:15px;min-height:142px;padding:18px;background:linear-gradient(115deg,#18232c,#10161d 65%,#282116);transition:opacity .25s}
+.banner:after{content:"PE";position:absolute;right:-5px;bottom:-38px;font:700 145px Oswald;color:#ffffff08;transform:skew(-10deg)}
+.banner.blue{background:linear-gradient(115deg,#172632,#10161d 68%,#142b3b)}.banner.violet{background:linear-gradient(115deg,#282032,#10161d 68%,#30243a)}
+.tag{font-size:9px;color:var(--gold);letter-spacing:2px;font-weight:800}.banner h2{font:600 24px/1.1 Oswald,sans-serif;margin:10px 0 7px;max-width:80%;text-transform:uppercase}.banner p{font-size:11px;line-height:1.55;color:#aab5bd;max-width:78%;margin:0}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:10px}.dots i{width:5px;height:5px;background:#46525c;border-radius:10px}.dots i.active{width:18px;background:var(--gold)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{background:#111820;border:1px solid var(--line);border-radius:13px;padding:15px;min-height:112px}.tile h3{font:600 18px Oswald;margin:0 0 7px;text-transform:uppercase}.tile p{font-size:10px;color:#96a3ad;line-height:1.5;margin:0}
+.promo{display:flex;gap:8px;margin-top:11px}.promo input{min-width:0;flex:1;background:#0b1015;border:1px solid #34414c;border-radius:9px;padding:12px;color:#fff;font:700 12px Manrope;letter-spacing:1px;outline:none}.promo input:focus{border-color:var(--gold)}
+button{border:0;border-radius:9px;padding:0 16px;background:linear-gradient(135deg,#f0ce80,#c08c37);color:#17130c;font:800 10px Manrope;letter-spacing:1px;text-transform:uppercase;cursor:pointer}
+#promo-msg{font-size:10px;line-height:1.5;color:#aab5bd;min-height:17px;margin-top:8px}
+.contact{display:flex;align-items:center;justify-content:space-between;background:#111820;border:1px solid var(--line);border-radius:13px;padding:15px;text-decoration:none;color:white}.contact strong{display:block;font:600 18px Oswald;text-transform:uppercase}.contact small{color:#93a0aa;font-size:10px}.arrow{font-size:22px;color:var(--gold)}
+.footer{margin-top:auto;padding-top:27px;text-align:center;color:#596671;font-size:9px;letter-spacing:2px}
+#enter{width:100%;height:50px;margin-top:18px;font-size:12px;display:none}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#202b33;border:1px solid #46535d;border-radius:10px;padding:12px 16px;font-size:11px;opacity:0;transition:.25s;z-index:5;width:max-content;max-width:90%}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(min-height:850px){.hero{padding-top:48px}.plate-wrap{margin-top:34px}.section-label{margin-top:32px}}
+</style></head>
+<body><main class="shell">
+<div class="top"><span>Автомобильная экономика</span><span class="live"><i class="dot"></i>Система онлайн</span></div>
+<header class="hero">
+<div class="mark">PLATE <span>EMPIRE</span></div><div class="sub">ИСКУССТВО НАХОДИТЬ РЕДКОЕ</div>
+<div class="plate-wrap"><div class="plate"><div class="plate-main">A 777 AA</div><div class="plate-sub">RUS &nbsp; 77</div></div></div>
+<p class="intro">Рынок номеров не ждёт. Находи редкие комбинации, заключай сделки и собирай коллекцию, которой будут завидовать.</p>
+<div class="load"><div class="loadrow"><span>ИНИЦИАЛИЗАЦИЯ ИГРЫ</span><span class="percent" id="percent">0%</span></div><div class="track"><div class="fill" id="fill"></div></div><div class="loading-note" id="loading-note">Подключаемся к рынку...</div></div>
+<button id="enter">Войти в Plate Empire</button>
+</header>
+<div class="section-label">НОВОСТИ И СОБЫТИЯ</div><section class="banner" id="banner"><div class="tag" id="banner-tag">ОТКРЫТИЕ</div><h2 id="banner-title">Новая эра охоты за номерами</h2><p id="banner-text">Собирай редкие комбинации, следи за рынком и создавай собственную коллекцию.</p></section><div class="dots" id="dots"><i class="active"></i><i></i><i></i></div>
+<div class="section-label">ВОЗМОЖНОСТИ</div><div class="grid"><article class="tile"><h3>Живой рынок</h3><p>Покупай и продавай номера, оценивай редкость и ищи выгодные сделки.</p></article><article class="tile"><h3>Твой гараж</h3><p>Собирай коллекцию и открывай новые уровни автомобильной экономики.</p></article></div>
+<div class="section-label">АКТИВИРОВАТЬ ПРОМОКОД</div><div class="promo"><input id="promo" placeholder="ВВЕДИ ПРОМОКОД" maxlength="24" autocomplete="off"><button id="redeem">Применить</button></div><div id="promo-msg"></div>
+<div class="section-label">ОБРАТНАЯ СВЯЗЬ</div><a class="contact" id="contact" href="#" target="_blank" rel="noopener"><span><strong>Связь с разработчиком</strong><small>Вопросы, идеи и сообщения об ошибках</small></span><span class="arrow">↗</span></a>
+<div class="footer">PLATE EMPIRE · BUILD 0.1.0 · ВСЕ ПРАВА ЗАЩИЩЕНЫ</div></main><div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);let landing=null,load=0;
+const notes=["Подключаемся к рынку...","Проверяем коллекции...","Готовим каталог номеров...","Почти на старте..."];
+function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2600)}
+function showBanner(i){if(!landing?.banners?.length)return;const b=landing.banners[i%landing.banners.length];$('banner').className='banner '+(b.tone||'');$('banner-tag').textContent=b.tag;$('banner-title').textContent=b.title;$('banner-text').textContent=b.text;[...$('dots').children].forEach((d,n)=>d.classList.toggle('active',n===i))}
+async function init(){try{const r=await fetch('/api/landing');landing=await r.json();showBanner(0);if(landing.developer_contact){$('contact').href=landing.developer_contact}else{$('contact').removeAttribute('href');$('contact').addEventListener('click',e=>{e.preventDefault();toast('Контакт разработчика будет добавлен перед запуском.')})}}catch(e){$('loading-note').textContent='Локальный режим запуска'}let n=0;const timer=setInterval(()=>{n=Math.min(100,n+Math.ceil(Math.random()*9));$('fill').style.width=n+'%';$('percent').textContent=n+'%';$('loading-note').textContent=notes[Math.min(3,Math.floor(n/27))];if(n>=100){clearInterval(timer);$('loading-note').textContent='Система готова';$('enter').style.display='block'}},170)}
+$('redeem').addEventListener('click',async()=>{const code=$('promo').value.trim();if(!code){$('promo-msg').textContent='Сначала введи промокод.';return}try{const r=await fetch('/api/promo/redeem',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code})});const d=await r.json();if(!r.ok)throw new Error(d.detail||'Не удалось проверить промокод');$('promo-msg').textContent=d.message+' Награда: '+d.reward.toLocaleString('ru-RU')+' ₽.';$('promo-msg').style.color='#9dd8b5'}catch(e){$('promo-msg').textContent=e.message;$('promo-msg').style.color='#e6a18e'}});
+$('enter').addEventListener('click',()=>toast('Игровой рынок подключим следующим этапом.'));
+let slide=0;setInterval(()=>{if(landing?.banners?.length){slide=(slide+1)%landing.banners.length;showBanner(slide)}},6500);
+init();
+</script></body></html>
